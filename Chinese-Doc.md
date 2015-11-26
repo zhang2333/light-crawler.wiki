@@ -110,7 +110,7 @@ c.start(function () {
 ### Utils API
 
 * `getLinks(html: string)`
-获取HTML中某元素下的所有链接地址，需要配合cheerio实用。
+获取HTML中某元素下的所有链接地址
 ```javascript
 // 例：
 var html = `
