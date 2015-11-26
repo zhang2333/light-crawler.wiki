@@ -1,0 +1,138 @@
+## light-crawler 中文文档
+
+### 安装
+
+```shell
+npm install light-crawler
+```
+
+### 简例
+```javascript
+var Crawler = require('light-crawler');
+// 创建一个Crawler的实例
+var c = new Crawler();
+// 加入要爬取的url字符串数组或单个url字符串
+c.addTasks('http://www.xxx.com');
+// 定义一个处理数据的函数
+c.addRule(function (data) {
+	// 这里返回的data有url和body两个属性
+	// data.body就是爬取页面得到的html代码
+	在这里处理data.body... // 你可以使用cheerio
+})
+// 启动爬虫，并定义爬虫完成的回调函数
+c.start(function () {
+	console.log('完成!');
+});
+```
+
+### Crawler 属性
+
+在light-crawler每一次爬取页面的行为被称为一个任务，根据顺序执行的次序任务会被赋予相应的`id`。任务会被放置在`Crawler`的任务池中依次执行，设置`Crawler.settings.concurrency`可以指定爬虫同时执行几个任务。
+
+* `settings`: 爬虫的基本设置
+ * `interval`: 爬取间隔的毫秒值，默认为`0`
+ * `retry`: 重试次数，默认为`3`
+ * `concurrency`: 并发爬取页面数，默认为`1`
+ * `skipRepetitiveTask`: 是否去除重复的任务（相同的url），默认为`true`
+* `requestOpts`: 爬取任务的设置，**每个任务都会依照该设置执行**
+ * `timeout`: 任务超时时间的毫秒值，默认为`10000`
+ * `proxy`: 代理地址
+ * `headers`: 请求头信息，默认为`{}`
+ * 以及其他所有的[request选项][request-opts]
+* `taskCounter`: 记录爬过的页面总数
+* `failCounter`: 记录爬取失败的页面数
+* `errLog`: 记录爬取过程中遇到的异常。单个任务产生的异常不会阻止后面要执行的任务，异常信息会被保留在`errLog`里面，在爬虫结束时输出。
+
+### Crawler API
+
+* `Crawler(opts: object)`
+`Crawler`的构造函数，传入的`opts`可以设置`Crawler`的属性
+```javascript
+// 例：
+var c = new Crawler({
+	interval: 1000,
+	retry: 5,
+	.... // 其他`Crawler.settings`属性
+	requestOpts: {
+		timeout: 5000,
+		proxy: http://xxx,
+		.... // 其他`Crawler.requestOpts`属性
+	}
+});
+```
+* `twist(opts: object)`
+功能类同`Crawler`构造函数
+* `addTasks(urls: string or array)`
+添加任务至任务池中
+```javascript
+// 例：
+c.addTasks('http://www.google.com');
+// 或者是一个数组
+c.addTasks(['http://www.google.com','http://www.yahoo.com']);
+```
+* `addRule(reg: string, func: function)`
+添加爬取规则及相应的处理函数。
+```javascript
+// 例：
+var tasks = [
+	'http://www.google.com/123', 
+	'http://www.google.com/2546', 
+	'http://www.google.com/info/foo',
+	'http://www.google.com/info/123abc'
+];
+c.addTasks(tasks);
+c.addRule('http://www.google.com/[0-9]*', function (data) {
+	// 将匹配到tasks[0]和tasks[1]
+	// 处理data.body
+});
+c.addRule('http://www.google.com/info/**', function (data) {
+	// 将匹配到tasks[2]和tasks[3]
+	// 处理data.body
+});
+// 你也可以不写规则字符串
+c.addRule(function (data) {
+	// 将匹配到tasks中所有的url
+	// 处理data.body
+});
+```
+> 需要注意的是light-crawler默认会转换掉规则字符串中所有的`.`。所以你直接写`www.a.com`即可而不必写成`www\\.a\\.com`。如果你需要用到`.*`，那么写成`**`即可，如上述例子。
+
+* `start(callback: function)`
+启动爬虫，并指定完成时的回调函数
+```javascript
+// 例：
+c.start(function () {
+	// 任务池为空时，爬虫就被视为完成了所有任务
+	console.log('我完成了！');
+});
+```
+
+### Utils API
+
+* `getLinks(html: string)`
+获取HTML中某元素下的所有链接地址，需要配合cheerio实用。
+```javascript
+// 例：
+var html = `
+  <div>
+	<ul>
+	  <li>
+		<a href="1">1</a>
+		<a href="2">2</a>
+		<a href="3">3</a>
+	  </li>
+	  <li><a href="4">4</a></li>
+	  <li></li>
+	</ul>
+  </div>
+`);
+var links = Crawler.getLinks(html);
+console.log(links);
+// ['1', '2', '3', '4']
+
+// 也可以配合cheerio一起使用
+var $ = cheerio.load(html);
+var links = Crawler.getLinks($('ul'));
+```
+
+[request-opts]: https://github.com/request/request#requestoptions-callback
