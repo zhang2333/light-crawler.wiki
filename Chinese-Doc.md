@@ -14,10 +14,11 @@ var c = new Crawler();
 // 加入要爬取的url字符串数组或单个url字符串
 c.addTasks('http://www.xxx.com');
 // 定义一个处理数据的函数
-c.addRule(function (data) {
-	// 这里返回的data有url和body两个属性
-	// data.body就是爬取页面得到的html代码
-	在这里处理data.body... // 你可以使用cheerio
+c.addRule(function (result) {
+	// 这里返回的data有task和body两个属性
+        // result.task的属性 : id, url, 以及其他你添加的
+	// result.body就是爬取页面得到的html代码
+	在这里处理result.body... // 你可以使用cheerio
 })
 // 启动爬虫，并定义爬虫完成的回调函数
 c.start(function () {
@@ -62,13 +63,26 @@ var c = new Crawler({
 ```
 * `twist(opts: object)`
 功能类同`Crawler`构造函数
-* `addTasks(urls: string or array)`
+* `addTasks(urls: string or array[, props: obejct])`
 添加任务至任务池中
 ```javascript
 // 例：
 c.addTasks('http://www.google.com');
 // 或者是一个数组
 c.addTasks(['http://www.google.com','http://www.yahoo.com']);
+
+// 给task添加属性
+c.addTasks('http://www.google.com', { disc: 'google首页' });
+// 给一组task添加相同的属性
+c.addTasks(['http://www.google.com','http://www.yahoo.com'], { type: 'SE' });
+// 在处理函数中可以得到这些属性
+..function (result) {
+	if (result.task.type == 'SE') {
+		console.log(result.task.url + '是搜索引擎');
+		...
+	}
+	...
+}...
 ```
 * `addRule(reg: string, func: function)`
 添加爬取规则及相应的处理函数。
@@ -81,18 +95,18 @@ var tasks = [
 	'http://www.google.com/info/123abc'
 ];
 c.addTasks(tasks);
-c.addRule('http://www.google.com/[0-9]*', function (data) {
+c.addRule('http://www.google.com/[0-9]*', function (result) {
 	// 将匹配到tasks[0]和tasks[1]
-	// 处理data.body
+	// 处理result.body
 });
-c.addRule('http://www.google.com/info/**', function (data) {
+c.addRule('http://www.google.com/info/**', function (result) {
 	// 将匹配到tasks[2]和tasks[3]
-	// 处理data.body
+	// 处理result.body
 });
 // 你也可以不写规则字符串
-c.addRule(function (data) {
+c.addRule(function (result) {
 	// 将匹配到tasks中所有的url
-	// 处理data.body
+	// 处理result.body
 });
 ```
 > 需要注意的是light-crawler默认会转换掉规则字符串中所有的`.`。所以你直接写`www.a.com`即可而不必写成`www\\.a\\.com`。如果你需要用到`.*`，那么写成`**`即可，如上述例子。
