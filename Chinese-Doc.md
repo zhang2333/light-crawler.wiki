@@ -43,6 +43,7 @@ c.start(function () {
 * `taskCounter`: 记录爬过的页面总数
 * `failCounter`: 记录爬取失败的页面数
 * `errLog`: 记录爬取过程中遇到的异常。单个任务产生的异常不会阻止后面要执行的任务，异常信息会被保留在`errLog`里面，在爬虫结束时输出。
+* `downloadDir`: 下载文件的目录, 默认: `../__dirname`
 
 ### Crawler API
 
@@ -119,6 +120,24 @@ c.start(function () {
 	// 任务池为空时，爬虫就被视为完成了所有任务
 	console.log('我完成了！');
 });
+```
+
+### 下载文件
+为task添加`downloadTask: true`的属性即可
+```javascript
+// e.g.：
+// 指定下载目录
+c.twist({ downloadDir: 'D:\\yyy' });
+
+var file = 'http://xxx/abc.jpg';
+// abc.jpg 将会被下载到 D:\\yyy
+c.addTasks(file, {downloadTask: true});
+// 也可指定文件名
+c.addTasks(file, {downloadTask: true, downloadFile: 'mine.jpg'});
+// 可以是相对路径(D:\\yyy)
+c.addTasks(file, {downloadTask: true, downloadFile: 'jpg/mine.jpg'});
+// 可以是绝对路径
+c.addTasks(file, {downloadTask: true, downloadFile: 'C:\\pics\\mine.jpg'});
 ```
 
 ### Utils API
