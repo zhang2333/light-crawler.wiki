@@ -123,24 +123,6 @@ c.start(function () {
 });
 ```
 
-### 下载文件
-为task添加`downloadTask: true`的属性即可
-```javascript
-// e.g.：
-// 指定下载目录
-c.twist({ downloadDir: 'D:\\yyy' });
-
-var file = 'http://xxx/abc.jpg';
-// abc.jpg 将会被下载到 D:\\yyy
-c.addTasks(file, {downloadTask: true});
-// 也可指定文件名
-c.addTasks(file, {downloadTask: true, downloadFile: 'mine.jpg'});
-// 可以是相对路径(D:\\yyy)
-c.addTasks(file, {downloadTask: true, downloadFile: 'jpg/mine.jpg'});
-// 可以是绝对路径
-c.addTasks(file, {downloadTask: true, downloadFile: 'C:\\pics\\mine.jpg'});
-```
-
 * `log(info: string, isErr: boolean)`
 Crawler's logger
 ```javascript
@@ -160,6 +142,24 @@ c.afterLog = function (info, isErr) {
 c.log = function (info, isErr) {
 	process info....
 };
+```
+
+### 下载文件
+为task添加`downloadTask: true`的属性即可
+```javascript
+// e.g.：
+// 指定下载目录
+c.twist({ downloadDir: 'D:\\yyy' });
+
+var file = 'http://xxx/abc.jpg';
+// abc.jpg 将会被下载到 D:\\yyy
+c.addTasks(file, {downloadTask: true});
+// 也可指定文件名
+c.addTasks(file, {downloadTask: true, downloadFile: 'mine.jpg'});
+// 可以是相对路径(D:\\yyy)
+c.addTasks(file, {downloadTask: true, downloadFile: 'jpg/mine.jpg'});
+// 可以是绝对路径
+c.addTasks(file, {downloadTask: true, downloadFile: 'C:\\pics\\mine.jpg'});
 ```
 
 ### Utils API
