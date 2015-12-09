@@ -42,6 +42,7 @@ c.start(function () {
  * 以及其他所有的[request选项][request-opts]
 * `taskCounter`: 记录爬过的页面总数
 * `failCounter`: 记录爬取失败的页面数
+* `id`: 爬虫的id，可以是字符串也可以是整型，主要用于和其他爬虫区分
 * `errLog`: 记录爬取过程中遇到的异常。单个任务产生的异常不会阻止后面要执行的任务，异常信息会被保留在`errLog`里面，在爬虫结束时输出。
 * `downloadDir`: 下载文件的目录, 默认: `../__dirname`
 
@@ -138,6 +139,27 @@ c.addTasks(file, {downloadTask: true, downloadFile: 'mine.jpg'});
 c.addTasks(file, {downloadTask: true, downloadFile: 'jpg/mine.jpg'});
 // 可以是绝对路径
 c.addTasks(file, {downloadTask: true, downloadFile: 'C:\\pics\\mine.jpg'});
+```
+
+* `log(info: string, isErr: boolean)`
+Crawler's logger
+```javascript
+// e.g.：
+// 如果这一条log是errorlog，那么c.errLog会追加它
+c.log('some problems', true);
+// 控制台输出: 
+// [c.id]（如果爬虫有id）some problems
+
+// 或者你可以在每次log()之后做一些操作
+c.afterLog = function (info, isErr) {
+	fs.appendFileSync('c.log', info); // 将会追加到c.log
+	....
+};
+
+// 你甚至可以把log()覆盖为自定义的
+c.log = function (info, isErr) {
+	process info....
+};
 ```
 
 ### Utils API
