@@ -63,7 +63,7 @@ var c = new Crawler({
 	}
 });
 ```
-* `twist(opts: object)`
+* `tweak(opts: object)`
 功能类同`Crawler`构造函数
 * `addTasks(urls: string or array[, props: obejct])`
 添加任务至任务池中
@@ -149,7 +149,7 @@ c.log = function (info, isErr) {
 ```javascript
 // e.g.：
 // 指定下载目录
-c.twist({ downloadDir: 'D:\\yyy' });
+c.tweak({ downloadDir: 'D:\\yyy' });
 
 var file = 'http://xxx/abc.jpg';
 // abc.jpg 将会被下载到 D:\\yyy
@@ -208,7 +208,7 @@ User-Agent:Mozilla/5.0 (Windows NT 6.1; WOW64)
 加载文件，然后将headers对象传给request
 ```js
 var headers = c.loadHeaders('example.headers');
-c.twist({
+c.tweak({
 	requestOpts: {
 		headers: headers
 	}
