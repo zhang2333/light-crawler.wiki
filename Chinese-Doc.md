@@ -119,9 +119,18 @@ c.addRule(function (result) {
 // 例：
 c.start(function () {
 	// 任务池为空时，爬虫就被视为完成了所有任务
-	console.log('我完成了！');
+	console.log('完成！');
 });
 ```
+
+* `pause()`
+暂停爬虫任务
+
+* `resume()`
+继续爬虫任务
+
+* `isPaused()`
+爬虫是否被暂停
 
 * `log(info: string, isErr: boolean)`
 Crawler's logger
