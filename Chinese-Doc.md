@@ -167,6 +167,7 @@ c.addTasks(file, {downloadTask: true});
 // 也可指定文件名
 c.addTasks(file, {downloadTask: true, downloadFile: 'mine.jpg'});
 // 可以是相对路径(D:\\yyy)
+// 如果上级目录不存在，爬虫将会自动创建
 c.addTasks(file, {downloadTask: true, downloadFile: 'jpg/mine.jpg'});
 // 可以是绝对路径
 c.addTasks(file, {downloadTask: true, downloadFile: 'C:\\pics\\mine.jpg'});
