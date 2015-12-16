@@ -31,6 +31,7 @@ c.start(function () {
 在light-crawler每一次爬取页面的行为被称为一个任务，根据顺序执行的次序任务会被赋予相应的`id`。任务会被放置在`Crawler`的任务池中依次执行，设置`Crawler.settings.concurrency`可以指定爬虫同时执行几个任务。
 
 * `settings`: 爬虫的基本设置
+ * `id`: 爬虫的id，可以是字符串也可以是整型，主要用于和其他爬虫区分
  * `interval`: 爬取间隔的毫秒值，默认为`0`
  * `retry`: 重试次数，默认为`3`
  * `concurrency`: 并发爬取页面数，默认为`1`
@@ -42,10 +43,9 @@ c.start(function () {
  * 以及其他所有的[request选项][request-opts]
 * `taskCounter`: 记录爬过的页面总数
 * `failCounter`: 记录爬取失败的页面数
-* `id`: 爬虫的id，可以是字符串也可以是整型，主要用于和其他爬虫区分
 * `errLog`: 记录爬取过程中遇到的异常。单个任务产生的异常不会阻止后面要执行的任务，异常信息会被保留在`errLog`里面，在爬虫结束时输出。
 * `downloadDir`: 下载文件的目录, 默认: `../__dirname`
-* `finishTimeout`: 爬虫将在任务池为空时结束，此属性可设置爬虫等待后续需要添加任务的超时时间。默认:`1000`(毫秒)
+* `drainAwait`: 爬虫将在任务池为空时结束，此属性可设置爬虫等待后续需要添加任务的超时时间。默认:`0`(毫秒)
 
 ### Crawler API
 
